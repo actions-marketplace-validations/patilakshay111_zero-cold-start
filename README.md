@@ -31,6 +31,13 @@
 No tool can *promise* zero cold starts — ZeroColdStart is how you chase it:
 relentless 5-minute heartbeats, instant failure emails, and a run-by-run record.
 
+## See it in action
+
+A real monitoring repo, generated from the template — status card + table,
+updated every 5 minutes, zero YAML touched:
+
+![Live uptime report — 2 services UP, self-updating](./docs/demo-report.png)
+
 ## Why ZeroColdStart (vs single-URL pingers)
 
 | | ZeroColdStart | `awake-action` / `uptime` / `ping-url` |
