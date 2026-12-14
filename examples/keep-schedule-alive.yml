@@ -1,0 +1,37 @@
+# Copy this file to YOUR repo at .github/workflows/keep-schedule-alive.yml
+#
+# GitHub auto-disables scheduled workflows after 60 days without repository
+# activity. This workflow checks every Sunday: if the last commit is 45+ days
+# old, it pushes an empty heartbeat commit to reset the clock. Otherwise it
+# does nothing. Your ping schedules stay alive forever, unattended.
+name: keep-schedule-alive
+
+on:
+  schedule:
+    - cron: "0 0 * * 0" # every Sunday
+  workflow_dispatch: # manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Heartbeat commit if repo is stale (45+ days)
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          age_days=$(( (now - last) / 86400 ))
+          echo "Last commit was $age_days day(s) ago."
+          if [ "$age_days" -ge 45 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "chore: heartbeat — keep scheduled workflows alive"
+            git push
+            echo "Heartbeat commit pushed."
+          else
+            echo "Repo is active — nothing to do."
+          fi

@@ -69,12 +69,12 @@ read every line.
 
 **Discord:** same idea with `{"content": "..."}` to `${{ secrets.DISCORD_WEBHOOK }}`.
 
-## Honest scheduling notes
+## Stay enabled forever (auto-heartbeat)
 
-- GitHub may **delay** scheduled runs on free accounts during load peaks — your
-  5-min cadence can slip. For mission-critical pings, pair with cron-job.org.
-- Repos with **no commits for 60 days** get scheduled workflows auto-disabled.
-  A periodic dummy commit (or Renovate/Dependabot activity) keeps it alive.
+GitHub auto-disables scheduled workflows in repos quiet for 60 days.
+`examples/keep-schedule-alive.yml` fixes it: copy it into your repo and it
+checks weekly — if your last commit is 45+ days old, it pushes an empty
+heartbeat commit, resetting the clock. Set-and-forget, zero maintenance.
 
 ## Roadmap
 
