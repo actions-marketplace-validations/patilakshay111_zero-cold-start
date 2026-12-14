@@ -96,4 +96,6 @@ heartbeat commit, resetting the clock. Set-and-forget, zero maintenance.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+**Non-commercial.** Free for personal, hobby, research, education, and
+nonprofit use under the [PolyForm Noncommercial 1.0.0](./LICENSE) license.
+Commercial use requires written permission — contact asp7276@gmail.com.
