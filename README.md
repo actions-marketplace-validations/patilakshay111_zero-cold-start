@@ -1,5 +1,12 @@
 # ZeroColdStart — kill cold starts on free tiers
 
+<p align="center">
+  <a href="https://github.com/patilakshay111/zero-cold-start-template/generate">
+    <img src="https://img.shields.io/badge/START-Create_your_monitoring_repo-16A34A?style=for-the-badge&logo=github&logoColor=white" alt="Start — create your monitoring repo" />
+  </a><br />
+  <b>New here? Hit START above</b> — name your repo, paste URLs when asked, done. No YAML, ever.
+</p>
+
 > **Zero-click setup:** click [**Use this template**](https://github.com/patilakshay111/zero-cold-start-template/generate),
 > run the **setup** workflow with your URLs, and you're pinging every 5 minutes —
 > no YAML editing. The template also auto-updates a README status report + SVG.
