@@ -5,8 +5,9 @@
 <h1 align="center">ZeroColdStart — kill cold starts on free tiers</h1>
 
 <p align="center">
-  <a href="https://github.com/patilakshay111/zero-cold-start/actions/workflows/ci.yml"><img src="https://github.com/patilakshay111/zero-cold-start/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-PolyForm--NC-red" alt="License: PolyForm Noncommercial" /></a>
+  <a href="https://github.com/patilakshay111/zero-cold-start/actions/workflows/ci.yml">CI passing</a>
+  &nbsp;·&nbsp;
+  <a href="./LICENSE">Non-commercial license — free for personal, hobby &amp; research use</a>
 </p>
 
 <p align="center">
