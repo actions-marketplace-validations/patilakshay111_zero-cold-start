@@ -1,25 +1,21 @@
 <p align="center">
-  <img src="./logo.svg" width="128" alt="ZeroColdStart logo" />
+  <img src="./logo.svg" width="88" alt="ZeroColdStart logo" />
 </p>
 
 <h1 align="center">ZeroColdStart — kill cold starts on free tiers</h1>
+
+<p align="center">
+  <a href="https://github.com/new?template_owner=patilakshay111&template_name=zero-cold-start-template&name=my-uptime-monitor&description=My+uptime+monitor&visibility=private">
+    <img src="https://img.shields.io/badge/START-Create_your_monitoring_repo-16A34A?style=for-the-badge&logo=github&logoColor=white" width="400" alt="Start — create your monitoring repo" />
+  </a><br />
+  <b>New here? Hit START</b> — name is prefilled (<code>my-uptime-monitor</code>, change it if you like), repo defaults to <b>private</b>. Then paste URLs when asked, done. No YAML, ever.
+</p>
 
 <p align="center">
   <a href="https://github.com/patilakshay111/zero-cold-start/actions/workflows/ci.yml">CI passing</a>
   &nbsp;·&nbsp;
   <a href="./LICENSE">Non-commercial license — free for personal, hobby &amp; research use</a>
 </p>
-
-<p align="center">
-  <a href="https://github.com/new?template_owner=patilakshay111&template_name=zero-cold-start-template&name=my-uptime-monitor&description=My+uptime+monitor&visibility=private">
-    <img src="https://img.shields.io/badge/START-Create_your_monitoring_repo-16A34A?style=for-the-badge&logo=github&logoColor=white" alt="Start — create your monitoring repo" />
-  </a><br />
-  <b>New here? Hit START above</b> — name is prefilled (<code>my-uptime-monitor</code>, change it if you like), repo defaults to <b>private</b>. Then paste URLs when asked, done. No YAML, ever.
-</p>
-
-> **Zero-click setup:** click [**Use this template**](https://github.com/patilakshay111/zero-cold-start-template/generate),
-> run the **setup** workflow with your URLs, and you're pinging every 5 minutes —
-> no YAML editing. The template also auto-updates a README status report + SVG.
 
 Keep your free-tier services warm. Ping **unlimited URLs** on a schedule —
 Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
