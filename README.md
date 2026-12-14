@@ -17,8 +17,7 @@
   <a href="./LICENSE">Non-commercial license — free for personal, hobby &amp; research use</a>
 </p>
 
-Keep your free-tier services warm. Ping **unlimited URLs** on a schedule —
-Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
+<h3 align="center">Keep your free-tier services warm. Ping <i>unlimited</i> URLs on a schedule —<br />Render, Railway, Fly.io, Koyeb, anything with an <code>https://</code> address.</h3>
 
 ```yaml
 - uses: patilakshay111/zero-cold-start@v1
