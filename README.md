@@ -1,4 +1,13 @@
-# ZeroColdStart — kill cold starts on free tiers
+<p align="center">
+  <img src="./logo.svg" width="128" alt="ZeroColdStart logo" />
+</p>
+
+<h1 align="center">ZeroColdStart — kill cold starts on free tiers</h1>
+
+<p align="center">
+  <a href="https://github.com/patilakshay111/zero-cold-start/actions/workflows/ci.yml"><img src="https://github.com/patilakshay111/zero-cold-start/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-PolyForm--NC-red" alt="License: PolyForm Noncommercial" /></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/patilakshay111/zero-cold-start-template/generate">
@@ -93,6 +102,11 @@ heartbeat commit, resetting the clock. Set-and-forget, zero maintenance.
   [KeepAlive dashboard](https://github.com/patilakshay111/keepalive-pinger)
   (history, uptime %, status badges).
 - Built-in email/SMS notifications.
+
+## Contributing
+
+PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Report vulnerabilities
+privately per [SECURITY.md](./SECURITY.md).
 
 ## License
 
