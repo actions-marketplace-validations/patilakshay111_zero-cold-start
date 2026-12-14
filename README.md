@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/patilakshay111/zero-cold-start-template/generate">
+  <a href="https://github.com/new?template_owner=patilakshay111&template_name=zero-cold-start-template&name=my-uptime-monitor&description=My+uptime+monitor&visibility=private">
     <img src="https://img.shields.io/badge/START-Create_your_monitoring_repo-16A34A?style=for-the-badge&logo=github&logoColor=white" alt="Start — create your monitoring repo" />
   </a><br />
-  <b>New here? Hit START above</b> — name your repo, paste URLs when asked, done. No YAML, ever.
+  <b>New here? Hit START above</b> — name is prefilled (<code>my-uptime-monitor</code>, change it if you like), repo defaults to <b>private</b>. Then paste URLs when asked, done. No YAML, ever.
 </p>
 
 > **Zero-click setup:** click [**Use this template**](https://github.com/patilakshay111/zero-cold-start-template/generate),
