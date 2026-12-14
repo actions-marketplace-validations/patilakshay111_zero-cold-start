@@ -1,0 +1,75 @@
+# KeepAlive Action
+
+Keep your free-tier services awake. Ping **multiple URLs** on a schedule —
+Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
+
+```yaml
+- uses: patilakshay111/keepalive-action@v1
+  with:
+    urls: |
+      https://my-api.onrender.com
+      https://portfolio.onrender.com/health
+    fail-on-error: true   # down URL => failed run => GitHub emails you
+```
+
+## How it works
+
+1. Add the [example workflow](examples/keepalive.yml) to your repo (runs every 5 min).
+2. Each run pings **all** your URLs in parallel — `HEAD` first (~1 KB), automatic
+   light-`GET` fallback for hosts that reject `HEAD`, 15s abort per request.
+3. You get a **markdown results table** on every run + machine outputs
+   (`up`, `down`, `all-up`, `results-json`) for follow-up steps.
+4. With `fail-on-error: true`, any down URL **fails the run** — and GitHub sends
+   you its built-in failed-workflow **email alert**. Zero-config downtime mails.
+
+Pure composite action (YAML + audited bash + curl). No build step, no dependencies,
+read every line.
+
+## Inputs
+
+| Input | Default | Purpose |
+| --- | --- | --- |
+| `urls` | *(required)* | URLs separated by newlines, spaces, or commas |
+| `timeout-seconds` | `15` | Abort a single request after N seconds |
+| `method` | `HEAD` | `HEAD` (with GET fallback) or `GET` |
+| `expect-status` | `2xx` | `2xx`, `3xx`, `any`, or exact codes like `200,301` |
+| `fail-on-error` | `false` | Fail the run when anything is down |
+
+## Outputs
+
+| Output | Meaning |
+| --- | --- |
+| `up` / `down` | Counts |
+| `all-up` | `"true"` when everything passed |
+| `results-json` | `[{"url","ok","status","ms"}]` for alerts/dashboards |
+
+## Alerting recipes
+
+**Email (built-in):** `fail-on-error: true` → GitHub emails you on failure. Done.
+
+**Slack:**
+```yaml
+- name: Notify Slack
+  if: steps.ping.outputs.all-up != 'true'
+  run: curl -X POST -H 'Content-type: application/json' --data '{"text":"KeepAlive: ${{ steps.ping.outputs.down }} URL(s) down"}' ${{ secrets.SLACK_WEBHOOK }}
+```
+
+**Discord:** same idea with `{"content": "..."}` to `${{ secrets.DISCORD_WEBHOOK }}`.
+
+## Honest scheduling notes
+
+- GitHub may **delay** scheduled runs on free accounts during load peaks — your
+  5-min cadence can slip. For mission-critical pings, pair with cron-job.org.
+- Repos with **no commits for 60 days** get scheduled workflows auto-disabled.
+  A periodic dummy commit (or Renovate/Dependabot activity) keeps it alive.
+
+## Roadmap
+
+- `keepalive-key` input → report results to the
+  [KeepAlive dashboard](https://github.com/patilakshay111/keepalive-pinger)
+  (history, uptime %, status badges).
+- Built-in email/SMS notifications.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

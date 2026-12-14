@@ -1,0 +1,50 @@
+name: "KeepAlive"
+description: "Ping URLs on a schedule to keep free-tier services (Render, Railway, Fly.io, Koyeb) from sleeping. Multi-URL, HEAD-first, with status reports."
+author: "Akshay Patil"
+branding:
+  icon: "activity"
+  color: "green"
+
+inputs:
+  urls:
+    description: "URLs to ping, separated by newlines, spaces, or commas."
+    required: true
+  timeout-seconds:
+    description: "Abort any single request after this many seconds."
+    required: false
+    default: "15"
+  method:
+    description: "HEAD (with automatic light-GET fallback) or GET."
+    required: false
+    default: "HEAD"
+  expect-status:
+    description: "What counts as UP: 2xx, 3xx, any, or exact codes like 200,301."
+    required: false
+    default: "2xx"
+  fail-on-error:
+    description: "Fail the run when any URL is down (triggers GitHub's failed-run email alert)."
+    required: false
+    default: "false"
+
+outputs:
+  up:
+    description: "How many URLs responded as expected."
+  down:
+    description: "How many URLs failed the expectation."
+  all-up:
+    description: "'true' when every URL is up, else 'false'."
+  results-json:
+    description: 'JSON array of {"url","ok","status","ms"} objects.'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Ping URLs
+      shell: bash
+      env:
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+        INPUT_METHOD: ${{ inputs.method }}
+        INPUT_EXPECT_STATUS: ${{ inputs.expect-status }}
+        INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: ${{ github.action_path }}/ping.sh

@@ -1,0 +1,39 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell syntax check
+        run: bash -n ping.sh && echo "syntax OK"
+
+      - name: Live test (1 up, 1 down expected)
+        id: t
+        uses: ./
+        with:
+          urls: |
+            https://example.com
+            https://example.com/does-not-exist-12345
+          fail-on-error: false
+
+      - name: Assert outputs
+        run: |
+          test "${{ steps.t.outputs.up }}" = "1"
+          test "${{ steps.t.outputs.down }}" = "1"
+          test "${{ steps.t.outputs.all-up }}" = "false"
+          echo "outputs OK: ${{ steps.t.outputs.results-json }}"
+
+      - name: Fail-path test (must fail the step)
+        id: f
+        continue-on-error: true
+        uses: ./
+        with:
+          urls: https://example.com/does-not-exist-12345
+          fail-on-error: true
+
+      - name: Assert failure propagated
+        run: test "${{ steps.f.outcome }}" = "failure"

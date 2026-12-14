@@ -1,0 +1,27 @@
+# Copy this file to YOUR app's repo at .github/workflows/keepalive.yml
+name: keep-alive
+
+on:
+  schedule:
+    - cron: "*/5 * * * *" # every 5 minutes (GitHub may delay on free accounts)
+  workflow_dispatch: # adds a manual "Run workflow" button
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping my services
+        id: ping
+        uses: patilakshay111/keepalive-action@v1
+        with:
+          urls: |
+            https://my-api.onrender.com
+            https://my-api.onrender.com/health
+          fail-on-error: true # down URL => failed run => GitHub emails you
+
+      - name: Notify Slack (optional)
+        if: steps.ping.outputs.all-up != 'true'
+        run: >
+          curl -X POST -H 'Content-type: application/json'
+          --data '{"text":"KeepAlive: ${{ steps.ping.outputs.down }} URL(s) down"}'
+          ${{ secrets.SLACK_WEBHOOK }}
