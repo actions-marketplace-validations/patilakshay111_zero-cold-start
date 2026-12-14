@@ -1,5 +1,9 @@
 # ZeroColdStart — kill cold starts on free tiers
 
+> **Zero-click setup:** click [**Use this template**](https://github.com/patilakshay111/zero-cold-start-template/generate),
+> run the **setup** workflow with your URLs, and you're pinging every 5 minutes —
+> no YAML editing. The template also auto-updates a README status report + SVG.
+
 Keep your free-tier services warm. Ping **unlimited URLs** on a schedule —
 Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
 
