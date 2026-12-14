@@ -29,17 +29,22 @@ inputs:
 outputs:
   up:
     description: "How many URLs responded as expected."
+    value: ${{ steps.ping.outputs.up }}
   down:
     description: "How many URLs failed the expectation."
+    value: ${{ steps.ping.outputs.down }}
   all-up:
     description: "'true' when every URL is up, else 'false'."
+    value: ${{ steps.ping.outputs.all-up }}
   results-json:
     description: 'JSON array of {"url","ok","status","ms"} objects.'
+    value: ${{ steps.ping.outputs.results-json }}
 
 runs:
   using: "composite"
   steps:
-    - name: Ping URLs
+    - id: ping
+      name: Ping URLs
       shell: bash
       env:
         INPUT_URLS: ${{ inputs.urls }}
