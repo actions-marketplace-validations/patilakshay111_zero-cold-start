@@ -1,5 +1,5 @@
 name: "ZeroColdStart"
-description: "Kill cold starts on free tiers — ping unlimited URLs on a schedule so Render, Railway, Fly.io and Koyeb apps are always warm."
+description: "Keep deployed services awake — ping unlimited URLs on a schedule so Render, Railway, Fly.io and Koyeb apps never sleep."
 author: "Akshay Patil"
 branding:
   icon: "activity"

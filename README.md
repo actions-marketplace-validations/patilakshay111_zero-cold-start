@@ -2,7 +2,7 @@
   <img src="./logo.svg" width="88" alt="ZeroColdStart logo" />
 </p>
 
-<h1 align="center">ZeroColdStart — kill cold starts on free tiers</h1>
+<h1 align="center">ZeroColdStart — keep deployed services awake</h1>
 
 <p align="center">
   <a href="https://github.com/new?template_owner=patilakshay111&template_name=zero-cold-start-template&name=my-uptime-monitor&description=My+uptime+monitor&visibility=private">
