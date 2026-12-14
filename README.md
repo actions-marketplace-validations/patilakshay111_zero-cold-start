@@ -1,16 +1,29 @@
-# KeepAlive Action
+# Upkeep — chase 100% uptime on free tiers
 
-Keep your free-tier services awake. Ping **multiple URLs** on a schedule —
+Keep your free-tier services awake. Ping **unlimited URLs** on a schedule —
 Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
 
 ```yaml
-- uses: patilakshay111/keepalive-action@v1
+- uses: patilakshay111/upkeep@v1
   with:
     urls: |
       https://my-api.onrender.com
       https://portfolio.onrender.com/health
     fail-on-error: true   # down URL => failed run => GitHub emails you
 ```
+
+No tool can *guarantee* 100% uptime — Upkeep is how you chase it: relentless
+5-minute heartbeats, instant failure emails, and a run-by-run record.
+
+## Why Upkeep (vs single-URL pingers)
+
+| | Upkeep | `awake-action` / `uptime` / `ping-url` |
+| --- | --- | --- |
+| URLs per step | **Unlimited** (one step) | One (repeat the step per URL) |
+| Machine outputs (`up`/`down`/`all-up`/`results-json`) | ✅ | ❌ |
+| Per-run markdown results table | ✅ | ❌ |
+| HEAD-first + GET fallback (~1 KB/ping) | ✅ | ❌ |
+| Built-in downtime email (failed run) | ✅ | partial |
 
 ## How it works
 

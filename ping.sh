@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# keepalive-action core: ping every URL, report results.
+# Upkeep core: ping every URL, report results.
 # Runs on ubuntu-latest (GitHub-hosted). Pure bash + curl, no dependencies.
 #
 # Env (wired from action.yml inputs):
@@ -17,7 +17,7 @@ TIMEOUT="${INPUT_TIMEOUT_SECONDS:-15}"
 METHOD="$(printf '%s' "${INPUT_METHOD:-HEAD}" | tr '[:lower:]' '[:upper:]')"
 EXPECT="$(printf '%s' "${INPUT_EXPECT_STATUS:-2xx}" | tr '[:upper:]' '[:lower:]')"
 FAIL_ON_ERROR="$(printf '%s' "${INPUT_FAIL_ON_ERROR:-false}" | tr '[:upper:]' '[:lower:]')"
-UA="keepalive-action/1 (+https://github.com/patilakshay111/keepalive-action)"
+UA="upkeep/1 (+https://github.com/patilakshay111/upkeep)"
 
 [[ "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::timeout-seconds must be a number, got '$TIMEOUT'."; exit 1; }
 [[ "$METHOD" == "HEAD" || "$METHOD" == "GET" ]] || { echo "::error::method must be HEAD or GET, got '$METHOD'."; exit 1; }

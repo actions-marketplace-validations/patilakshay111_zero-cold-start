@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Ping my services
         id: ping
-        uses: patilakshay111/keepalive-action@v1
+        uses: patilakshay111/upkeep@v1
         with:
           urls: |
             https://my-api.onrender.com

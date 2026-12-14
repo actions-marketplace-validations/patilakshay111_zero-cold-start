@@ -1,5 +1,5 @@
-name: "KeepAlive"
-description: "Ping URLs on a schedule to keep free-tier services (Render, Railway, Fly.io, Koyeb) from sleeping. Multi-URL, HEAD-first, with status reports."
+name: "Upkeep"
+description: "Chase 100% uptime on free tiers — ping unlimited URLs on a schedule so Render, Railway, Fly.io and Koyeb apps never cold-start."
 author: "Akshay Patil"
 branding:
   icon: "activity"
