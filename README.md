@@ -1,10 +1,10 @@
-# Upkeep — chase 100% uptime on free tiers
+# ZeroColdStart — kill cold starts on free tiers
 
-Keep your free-tier services awake. Ping **unlimited URLs** on a schedule —
+Keep your free-tier services warm. Ping **unlimited URLs** on a schedule —
 Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
 
 ```yaml
-- uses: patilakshay111/upkeep@v1
+- uses: patilakshay111/zero-cold-start@v1
   with:
     urls: |
       https://my-api.onrender.com
@@ -12,12 +12,12 @@ Render, Railway, Fly.io, Koyeb, anything with an `https://` address.
     fail-on-error: true   # down URL => failed run => GitHub emails you
 ```
 
-No tool can *guarantee* 100% uptime — Upkeep is how you chase it: relentless
-5-minute heartbeats, instant failure emails, and a run-by-run record.
+No tool can *promise* zero cold starts — ZeroColdStart is how you chase it:
+relentless 5-minute heartbeats, instant failure emails, and a run-by-run record.
 
-## Why Upkeep (vs single-URL pingers)
+## Why ZeroColdStart (vs single-URL pingers)
 
-| | Upkeep | `awake-action` / `uptime` / `ping-url` |
+| | ZeroColdStart | `awake-action` / `uptime` / `ping-url` |
 | --- | --- | --- |
 | URLs per step | **Unlimited** (one step) | One (repeat the step per URL) |
 | Machine outputs (`up`/`down`/`all-up`/`results-json`) | ✅ | ❌ |

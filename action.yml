@@ -1,5 +1,5 @@
-name: "Upkeep"
-description: "Chase 100% uptime on free tiers — ping unlimited URLs on a schedule so Render, Railway, Fly.io and Koyeb apps never cold-start."
+name: "ZeroColdStart"
+description: "Kill cold starts on free tiers — ping unlimited URLs on a schedule so Render, Railway, Fly.io and Koyeb apps are always warm."
 author: "Akshay Patil"
 branding:
   icon: "activity"
