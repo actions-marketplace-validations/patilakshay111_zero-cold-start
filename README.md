@@ -19,6 +19,15 @@
 
 <h3 align="center">Keep your free-tier services warm. Ping <i>unlimited</i> URLs on a schedule —<br />Render, Railway, Fly.io, Koyeb, anything with an <code>https://</code> address.</h3>
 
+> ### Get started in 3 steps — done in 2 minutes
+> | | |
+> |---|---|
+> | **1. Click START** | Hit the green button above. Keep all defaults and create your monitoring repo (private). |
+> | **2. Add URLs** | In your new repo, open `urls.txt` and add the links you never want to sleep on the free tier. Commit. |
+> | **3. Install ZeroColdStart** *(first time only)* | Click **Install** in your new repo's README, approve GitHub's confirmation, choose **All repositories**. |
+>
+> **All done.** The URLs in your `urls.txt` are now pinged every 5 minutes so your free apps never sleep — and the full monitoring report (status, latency, uptime, history) lives right in your repo's README.
+
 ```yaml
 - uses: patilakshay111/zero-cold-start@v1
   with:
