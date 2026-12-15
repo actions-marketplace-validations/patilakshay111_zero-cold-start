@@ -99,6 +99,18 @@ GitHub auto-disables scheduled workflows in repos quiet for 60 days.
 checks weekly — if your last commit is 45+ days old, it pushes an empty
 heartbeat commit, resetting the clock. Set-and-forget, zero maintenance.
 
+## Central scheduler (for template fleets)
+
+GitHub's `schedule` trigger is best-effort (delays at crowded boundaries,
+silently dropped runs, auto-disable after 60 idle days). For template-generated
+repos, `coordinator/` in this repo implements the standard fix: one external
+cron calls one authenticated endpoint every 5 minutes, and the coordinator
+fans out `workflow_dispatch` to every opted-in repo via a GitHub App
+installation token — no user PATs, no per-repo crons, no duplicate pings.
+See [`coordinator/README.md`](./coordinator/README.md) for App permissions,
+deployment, and the exact cron request. The template ships the opt-in marker,
+the `coordinator-ping.yml` workflow, and the one-click Install button.
+
 ## Roadmap
 
 - `keepalive-key` input → report results to the

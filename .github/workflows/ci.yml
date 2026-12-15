@@ -37,3 +37,25 @@ jobs:
 
       - name: Assert failure propagated
         run: test "${{ steps.f.outcome }}" = "failure"
+
+  coordinator-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax check (no dependencies)
+        run: |
+          cd coordinator
+          node --check server.js
+          node --check lib/auth.js
+          node --check lib/eligibility.js
+          node --check lib/github.js
+
+      - name: Unit tests (stdlib only)
+        run: |
+          cd coordinator
+          npm test

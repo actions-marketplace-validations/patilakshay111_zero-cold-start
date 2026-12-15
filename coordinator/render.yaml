@@ -1,0 +1,21 @@
+{
+  "services": [
+    {
+      "type": "web",
+      "name": "zero-cold-start-coordinator",
+      "runtime": "node",
+      "plan": "free",
+      "buildCommand": "npm --prefix coordinator install --omit=dev",
+      "startCommand": "npm --prefix coordinator start",
+      "healthCheckPath": "/healthz",
+      "envVars": [
+        { "key": "CRON_SECRET", "sync": false },
+        { "key": "GITHUB_APP_ID", "sync": false },
+        { "key": "GITHUB_APP_PRIVATE_KEY", "sync": false },
+        { "key": "GITHUB_APP_SLUG", "value": "zero-cold-start-scheduler" },
+        { "key": "WEBHOOK_SECRET", "sync": false },
+        { "key": "ZCS_CONCURRENCY", "value": "5" }
+      ]
+    }
+  ]
+}
