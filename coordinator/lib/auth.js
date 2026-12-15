@@ -59,8 +59,15 @@ function authorizeCronRequest(req, { cronSecret, nowSec, skewSec = 300, nonceSto
   if (!timingSafeEqualStr(auth, expected)) {
     return { ok: false, status: 401, error: "unauthorized" };
   }
+  // Plain schedulers (e.g. cron-job.org with static headers) cannot mint a
+  // fresh timestamp + nonce per call. A valid Bearer alone is accepted in
+  // that case — same strength as the project's existing ?secret= tickers.
+  // When either header is present, both become mandatory and are enforced.
   const tsRaw = req.headers["x-zcs-timestamp"];
   const nonce = req.headers["x-zcs-nonce"];
+  if ((tsRaw == null || tsRaw === "") && (nonce == null || nonce === "")) {
+    return { ok: true, replayProtected: false };
+  }
   const ts = Number(tsRaw);
   if (!tsRaw || !Number.isFinite(ts)) {
     return { ok: false, status: 401, error: "missing or invalid X-ZCS-Timestamp" };

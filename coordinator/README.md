@@ -64,11 +64,14 @@ Health check: `GET /healthz` → `{"ok":true,...}`.
 ### 3. One external cron (cron-job.org, free)
 
 - URL: `POST https://<coordinator>/api/zcs/fanout`
-- Headers:
-  `Authorization: Bearer <CRON_SECRET>`
-  `X-ZCS-Timestamp: <unix seconds, set dynamically per call>`
-  `X-ZCS-Nonce: <unique random string per call>`
-- Schedule: every 5 minutes (`*/5 * * * *`).
+- Header: `Authorization: Bearer <CRON_SECRET>` (static value — that's all
+  cron-job.org needs).
+- Optional hardening if your scheduler supports templated headers:
+  `X-ZCS-Timestamp` (unix seconds) + `X-ZCS-Nonce` (unique per call).
+  When present they are enforced (stale/replayed calls rejected with
+  401/409); when absent, the Bearer alone is accepted.
+- Schedule: every 5 minutes (`*/5 * * * *`). Timeout 30 s is fine for a
+  handful of repos; raise toward 120 s once you serve dozens.
 - Expect `200` with `{ok:true, checked, optedIn, dispatched, skipped, failed}`.
   `401` = wrong secret / stale timestamp / reused nonce.
   `409` = nonce already seen (replay or double-fire).

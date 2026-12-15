@@ -8,6 +8,27 @@ function req(headers) {
   return { headers };
 }
 
+test("valid Bearer alone passes without timestamp/nonce (plain schedulers)", () => {
+  const store = createNonceStore();
+  const r = authorizeCronRequest(
+    req({ authorization: "Bearer s3cret" }),
+    { cronSecret: "s3cret", nowSec: 1_700_000_000, skewSec: 300, nonceStore: store }
+  );
+  assert.equal(r.ok, true);
+  assert.equal(r.replayProtected, false);
+});
+
+test("timestamp without nonce is rejected (partial replay headers)", () => {
+  const store = createNonceStore();
+  const now = 1_700_000_000;
+  const r = authorizeCronRequest(
+    req({ authorization: "Bearer s3cret", "x-zcs-timestamp": String(now) }),
+    { cronSecret: "s3cret", nowSec: now, skewSec: 300, nonceStore: store }
+  );
+  assert.equal(r.ok, false);
+  assert.equal(r.status, 401);
+});
+
 test("valid request passes", () => {
   const store = createNonceStore();
   const now = 1_700_000_000;
