@@ -19,6 +19,8 @@
 
 <h3 align="center">Keep your free-tier services warm. Ping <i>unlimited</i> URLs on a schedule —<br />Render, Railway, Fly.io, Koyeb, anything with an <code>https://</code> address.</h3>
 
+<p align="center">If your Render free app sleeps after inactivity and visitors face a 30–60&nbsp;second cold start, ZeroColdStart keeps it awake — a free UptimeRobot alternative purpose-built for cold starts.</p>
+
 > ### Get started in 3 steps — done in 2 minutes
 > | | |
 > |---|---|

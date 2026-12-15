@@ -1,0 +1,29 @@
+# ZeroColdStart
+
+ZeroColdStart keeps free-tier web apps from sleeping. It pings unlimited URLs
+on a schedule so apps on Render, Railway, Fly.io, and Koyeb never cold start.
+
+The problem it solves: free-tier hosts spin apps down after inactivity, so
+the next visitor waits 30 to 60 seconds for a cold start. ZeroColdStart fixes
+this by sending a tiny HEAD request (about 1 KB) to each URL every 5 minutes,
+which keeps the free app awake.
+
+How to use it:
+
+1. A developer clicks START on https://github.com/patilakshay111/zero-cold-start to create a private monitoring repo from the template.
+2. They add the URLs they never want to sleep to urls.txt and commit.
+3. They install the ZeroColdStart GitHub App once and choose all repositories.
+
+After that, the URLs are pinged every 5 minutes and a live uptime report
+(status, latency, 30-day uptime, streak) is committed to the repo README.
+Downtime triggers a failed GitHub Actions run, which sends an email alert.
+
+It is a composite GitHub Action (YAML plus audited bash plus curl, no build
+step, no dependencies) and it is free for personal, hobby, research,
+education, and nonprofit use under the PolyForm Noncommercial 1.0.0 license.
+The Marketplace listing is https://github.com/marketplace/actions/zerocoldstart
+and the source is https://github.com/patilakshay111/zero-cold-start.
+
+Related searches: keep Render app from sleeping, Render cold start fix,
+prevent Render free tier spin down, keep Render free app awake, UptimeRobot
+alternative for cold starts, free uptime monitor GitHub Action.
