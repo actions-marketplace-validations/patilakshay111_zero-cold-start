@@ -170,7 +170,7 @@ async function handleWebhook(req, res) {
   return sendJson(res, 200, { ok: true });
 }
 
-function router(req, res) {
+async function router(req, res) {
   const url = new URL(req.url, "http://localhost");
   if (req.method === "GET" && url.pathname === "/healthz") {
     return sendJson(res, 200, { ok: true, service: "zero-cold-start-coordinator", time: new Date().toISOString() });
