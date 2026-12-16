@@ -30,7 +30,7 @@
 >
 > **All done.** The URLs in your `urls.txt` are now pinged every 5 minutes so your free apps never sleep — and the full monitoring report (status, latency, uptime, history) lives right in your repo's README.
 >
-> **Public by default, on purpose:** GitHub gives public repos unlimited free Actions minutes; private repos are capped at 2,000/month (a 5-minute schedule alone is ~2,160). So your `urls.txt` and uptime report are public — don't put secret/private URLs in it. Prefer private? Create the repo private and keep the cadence ≤10 min to stay under the cap.
+> **Public by default, on purpose:** GitHub gives public repos unlimited free Actions minutes; private repos are capped at 2,000/month. The coordinator starts a workflow run on every 5-minute tick (288 runs/day), and private jobs are billed at a 1-minute minimum — that's ~8,640 minutes/month no matter what `CADENCE_MINUTES` is set to, hitting the 2,000-minute cap in about a week. So your `urls.txt` and uptime report are public — don't put secret/private URLs in it. Private repos aren't covered by the free path yet.
 
 ```yaml
 - uses: patilakshay111/zero-cold-start@v1
