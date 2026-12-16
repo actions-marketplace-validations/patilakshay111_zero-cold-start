@@ -134,6 +134,24 @@ the `coordinator-ping.yml` workflow, and the one-click Install button.
 PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Report vulnerabilities
 privately per [SECURITY.md](./SECURITY.md).
 
+New here? Start with a
+[`good first issue`](https://github.com/patilakshay111/zero-cold-start/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+— scoped to ~1 hour, maintainer responds within 24h.
+
+## Contributors
+
+Thanks to everyone keeping the free tier awake 🌙
+
+<a href="https://github.com/patilakshay111/zero-cold-start/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=patilakshay111/zero-cold-start" alt="Contributors" />
+</a>
+
+## Star History
+
+If this keeps your apps awake, a ⭐ helps others find it.
+
+[![Star History Chart](https://api.star-history.com/svg?repos=patilakshay111/zero-cold-start&type=Date)](https://star-history.com/#patilakshay111/zero-cold-start&Date)
+
 ## License
 
 **Non-commercial.** Free for personal, hobby, research, education, and
