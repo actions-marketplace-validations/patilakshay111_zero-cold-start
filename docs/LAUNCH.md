@@ -12,8 +12,9 @@
   tick every 5 min → `workflow_dispatch` fan-out via GitHub App installation
   token. 31 stdlib tests green, wired into CI.
 - **GitHub App:** `zero-cold-start-scheduler` (App ID 6226946) — Actions
-  read+write, Contents read-only, Metadata read-only. Installed with
-  **All repositories**.
+  read+write, Contents read-only (marker only), Metadata read-only. Default
+  install mode: **Only select repositories** (All repositories is optional for
+  auto-enrollment of future clones).
 - **Live monitors:** `my-uptime-monitor-v2` onboarded (central dispatch);
   template showcase repo dispatching green (13s runs).
 

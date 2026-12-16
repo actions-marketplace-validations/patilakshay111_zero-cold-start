@@ -26,7 +26,7 @@
 > |---|---|
 > | **1. Click START** | Hit the green button above. Keep all defaults and create your monitoring repo (public — unlimited Actions minutes). |
 > | **2. Add URLs** | In your new repo, open `urls.txt` and add the links you never want to sleep on the free tier. Commit. |
-> | **3. Install ZeroColdStart** *(first time only)* | Click **Install** in your new repo's README, approve GitHub's confirmation, choose **All repositories**. |
+> | **3. Install ZeroColdStart** *(first time only)* | Click **Install** in your new repo's README, approve GitHub's confirmation, choose **Only select repositories** → your monitor repo. (Pick **All repositories** only if you want future clones auto-enrolled.) App access is read-only: repo contents (only `.zero-cold-start.json`), workflow dispatch, metadata — it never writes your files. |
 >
 > **All done.** The URLs in your `urls.txt` are now pinged every 5 minutes so your free apps never sleep — and the full monitoring report (status, latency, uptime, history) lives right in your repo's README.
 >
