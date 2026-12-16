@@ -5,10 +5,10 @@
 <h1 align="center">ZeroColdStart — keep deployed services awake</h1>
 
 <p align="center">
-  <a href="https://github.com/new?template_owner=patilakshay111&template_name=zero-cold-start-template&name=my-uptime-monitor&description=My+uptime+monitor&visibility=private">
+  <a href="https://github.com/new?template_owner=patilakshay111&template_name=zero-cold-start-template&name=my-uptime-monitor&description=My+uptime+monitor&visibility=public">
     <img src="https://img.shields.io/badge/START-Create_your_monitoring_repo-16A34A?style=for-the-badge&logo=github&logoColor=white" width="400" alt="Start — create your monitoring repo" />
   </a><br />
-  <b>New here? Hit START</b> — name is prefilled (<code>my-uptime-monitor</code>, change it if you like), repo defaults to <b>private</b>. Then paste URLs when asked, done. No YAML, ever.
+  <b>New here? Hit START</b> — name is prefilled (<code>my-uptime-monitor</code>, change it if you like), repo defaults to <b>public</b> so Actions minutes stay free (unlimited on public repos; private is capped at 2,000/month). Then paste URLs when asked, done. No YAML, ever.
 </p>
 
 <p align="center">
@@ -24,11 +24,13 @@
 > ### Get started in 3 steps — done in 2 minutes
 > | | |
 > |---|---|
-> | **1. Click START** | Hit the green button above. Keep all defaults and create your monitoring repo (private). |
+> | **1. Click START** | Hit the green button above. Keep all defaults and create your monitoring repo (public — unlimited Actions minutes). |
 > | **2. Add URLs** | In your new repo, open `urls.txt` and add the links you never want to sleep on the free tier. Commit. |
 > | **3. Install ZeroColdStart** *(first time only)* | Click **Install** in your new repo's README, approve GitHub's confirmation, choose **All repositories**. |
 >
 > **All done.** The URLs in your `urls.txt` are now pinged every 5 minutes so your free apps never sleep — and the full monitoring report (status, latency, uptime, history) lives right in your repo's README.
+>
+> **Public by default, on purpose:** GitHub gives public repos unlimited free Actions minutes; private repos are capped at 2,000/month (a 5-minute schedule alone is ~2,160). So your `urls.txt` and uptime report are public — don't put secret/private URLs in it. Prefer private? Create the repo private and keep the cadence ≤10 min to stay under the cap.
 
 ```yaml
 - uses: patilakshay111/zero-cold-start@v1
