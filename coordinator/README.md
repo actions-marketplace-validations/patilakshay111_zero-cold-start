@@ -86,9 +86,12 @@ server clock (`ZCS_SKEW_SEC`) and each nonce is accepted exactly once.
 1. Click **Install ZeroColdStart** in the template README.
 2. Approve the GitHub App installation (GitHub's own confirmation screen —
    this consent cannot be skipped or automated).
-3. Pick **All repositories** (recommended: future template clones are
-   discovered automatically on the next tick) or select repos (you must then
-   manually add each new clone in the App settings — a GitHub limitation).
+3. Pick **Only select repositories** → select your monitor repo(s). Choose
+   **All repositories** only if you want future clones auto-enrolled; otherwise
+   you must add each new clone under the App's installation settings (GitHub
+   limitation). App access is read-only: repo contents (only
+   `.zero-cold-start.json`), workflow dispatch, metadata — it never writes
+   your files.
 4. Use the template → paste URLs → done. No tokens, no YAML, no cron-job.org.
 
 ## Security properties
