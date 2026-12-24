@@ -52,4 +52,7 @@ runs:
         INPUT_METHOD: ${{ inputs.method }}
         INPUT_EXPECT_STATUS: ${{ inputs.expect-status }}
         INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+        # Forward a caller-pinned summary path (the runner otherwise
+        # gives this step its own per-step summary file).
+        GITHUB_STEP_SUMMARY: ${{ env.GITHUB_STEP_SUMMARY }}
       run: ${{ github.action_path }}/ping.sh
