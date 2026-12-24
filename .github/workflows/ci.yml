@@ -5,11 +5,12 @@ on: [push, pull_request]
 jobs:
   self-test:
     runs-on: ubuntu-latest
-    # Pin the step-summary path so the file written by the composite
-    # action step is readable by the later assert step (each step
-    # otherwise gets its own summary file).
+    # Pin the summary file so the file written by the composite action
+    # step is readable by the later assert step (each step otherwise
+    # gets its own GITHUB_STEP_SUMMARY file, which the runner also
+    # overrides inside composite steps — hence the custom variable).
     env:
-      GITHUB_STEP_SUMMARY: ${{ github.workspace }}/../../_temp/step-summary.md
+      KEEPALIVE_SUMMARY_FILE: ${{ github.workspace }}/../../_temp/step-summary.md
     steps:
       - uses: actions/checkout@v7
 

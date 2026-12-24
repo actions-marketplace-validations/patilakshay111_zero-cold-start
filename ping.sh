@@ -9,6 +9,7 @@
 #   INPUT_METHOD          HEAD (with light-GET fallback) or GET (default HEAD)
 #   INPUT_EXPECT_STATUS   2xx | 3xx | any | exact list like 200,301 (default 2xx)
 #   INPUT_FAIL_ON_ERROR   true/false (default false)
+#   KEEPALIVE_SUMMARY_FILE  summary file to append to (default: GITHUB_STEP_SUMMARY)
 #
 set -uo pipefail
 
@@ -18,6 +19,7 @@ METHOD="$(printf '%s' "${INPUT_METHOD:-HEAD}" | tr '[:lower:]' '[:upper:]')"
 EXPECT="$(printf '%s' "${INPUT_EXPECT_STATUS:-2xx}" | tr '[:upper:]' '[:lower:]')"
 FAIL_ON_ERROR="$(printf '%s' "${INPUT_FAIL_ON_ERROR:-false}" | tr '[:upper:]' '[:lower:]')"
 UA="zerocoldstart/1 (+https://github.com/patilakshay111/zero-cold-start)"
+SUMMARY_FILE="${KEEPALIVE_SUMMARY_FILE:-${GITHUB_STEP_SUMMARY:-}}"
 
 [[ "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::timeout-seconds must be a number, got '$TIMEOUT'."; exit 1; }
 [[ "$METHOD" == "HEAD" || "$METHOD" == "GET" ]] || { echo "::error::method must be HEAD or GET, got '$METHOD'."; exit 1; }
@@ -111,11 +113,11 @@ all_up="false"
 [ "$down" -eq 0 ] && all_up="true"
 
 # Job summary (visible on every run).
-if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+if [ -n "$SUMMARY_FILE" ]; then
   {
     printf '## KeepAlive — %d up / %d down\n\n' "$up" "$down"
     printf '%b\n' "$summary"
-  } >>"$GITHUB_STEP_SUMMARY"
+  } >>"$SUMMARY_FILE"
 else
   printf 'KeepAlive: %d up / %d down\n' "$up" "$down"
   printf '%b' "$summary"
