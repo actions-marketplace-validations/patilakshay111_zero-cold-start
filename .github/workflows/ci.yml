@@ -5,6 +5,11 @@ on: [push, pull_request]
 jobs:
   self-test:
     runs-on: ubuntu-latest
+    # Pin the step-summary path so the file written by the composite
+    # action step is readable by the later assert step (each step
+    # otherwise gets its own summary file).
+    env:
+      GITHUB_STEP_SUMMARY: ${{ runner.temp }}/step-summary.md
     steps:
       - uses: actions/checkout@v7
 
@@ -14,8 +19,6 @@ jobs:
       - name: Live test (1 up, 1 down expected)
         id: t
         uses: ./
-        env:
-          GITHUB_STEP_SUMMARY: ${{ runner.temp }}/step-summary.md
         with:
           urls: |
             https://example.com
