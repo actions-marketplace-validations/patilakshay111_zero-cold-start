@@ -159,3 +159,15 @@ If this keeps your apps awake, a ⭐ helps others find it.
 **Non-commercial.** Free for personal, hobby, research, education, and
 nonprofit use under the [PolyForm Noncommercial 1.0.0](./LICENSE) license.
 Commercial use requires written permission — contact asp7276@gmail.com.
+
+
+## Troubleshooting FAQ
+
+### Why does my Render free-tier service still sleep?
+- Render free-tier web services spin down after 15 minutes of inactivity. Ensure your ping interval is shorter than 15 minutes (e.g., every 10–14 minutes).
+
+### Why are scheduled pings slightly delayed?
+- Hosted cron schedulers (such as GitHub Actions or external cron services) can experience queue jitter of a few minutes during peak windows.
+
+### What if the target endpoint rejects `HEAD` requests?
+- Some frameworks or endpoints return `405 Method Not Allowed` for `HEAD`. Configure a `GET` health-check endpoint (such as `/health` or `/`) as a fallback.
