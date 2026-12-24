@@ -67,7 +67,7 @@ ping_one() { # $1 = url, $2 = output file
   local ms ok=false
   ms=$(awk -v t="${tt:-0}" 'BEGIN { printf "%d", (t + 0) * 1000 }')
   if status_ok "$code"; then ok=true; fi
-  printf '%s|%s|%s|%s\n' "$url" "$ok" "$code" "$ms" >"$out"
+  printf '%s\t%s\t%s\t%s\n' "$url" "$ok" "$code" "$ms" >"$out"
 }
 
 WORKDIR_JOB="$(mktemp -d)"
@@ -89,7 +89,7 @@ first=1
 summary="| URL | Status | Latency | Result |\n| --- | --- | --- | --- |\n"
 i=0
 for target in "${TARGETS[@]}"; do
-  IFS='|' read -r got_url ok code ms <"$WORKDIR_JOB/$i.out"
+  IFS=$'\t' read -r got_url ok code ms <"$WORKDIR_JOB/$i.out"
   i=$((i + 1))
   if [ "$ok" = "true" ]; then
     up=$((up + 1))
@@ -100,10 +100,11 @@ for target in "${TARGETS[@]}"; do
     echo "::warning::DOWN $got_url (HTTP $code, ${ms}ms)"
   fi
   eu=$(printf '%s' "$got_url" | sed 's/\\/\\\\/g; s/"/\\"/g')
+  display_url=$(printf '%s' "$got_url" | tr '\r\n' '  ' | sed 's/|/\\|/g')
   [ "$first" -eq 0 ] && json="$json,"
   json="$json{\"url\":\"$eu\",\"ok\":$ok,\"status\":$code,\"ms\":$ms}"
   first=0
-  summary="$summary| $got_url | \`$code\` | ${ms}ms | $result |\n"
+  summary="$summary| $display_url | \`$code\` | ${ms}ms | $result |\n"
 done
 json="$json]"
 all_up="false"
