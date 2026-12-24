@@ -9,7 +9,7 @@ jobs:
     # action step is readable by the later assert step (each step
     # otherwise gets its own summary file).
     env:
-      GITHUB_STEP_SUMMARY: ${{ runner.temp }}/step-summary.md
+      GITHUB_STEP_SUMMARY: ${{ github.workspace }}/../../_temp/step-summary.md
     steps:
       - uses: actions/checkout@v7
 
