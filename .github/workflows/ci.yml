@@ -12,7 +12,7 @@ jobs:
     env:
       KEEPALIVE_SUMMARY_FILE: ${{ github.workspace }}/../../_temp/step-summary.md
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Shell syntax check
         run: bash -n ping.sh && echo "syntax OK"
@@ -57,7 +57,7 @@ jobs:
   coordinator-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - uses: actions/setup-node@v7
         with:
