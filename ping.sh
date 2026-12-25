@@ -9,6 +9,7 @@
 #   INPUT_METHOD          HEAD (with light-GET fallback) or GET (default HEAD)
 #   INPUT_EXPECT_STATUS   2xx | 3xx | any | exact list like 200,301 (default 2xx)
 #   INPUT_FAIL_ON_ERROR   true/false (default false)
+#   KEEPALIVE_SUMMARY_FILE  summary file to append to (default: GITHUB_STEP_SUMMARY)
 #
 set -uo pipefail
 
@@ -18,6 +19,7 @@ METHOD="$(printf '%s' "${INPUT_METHOD:-HEAD}" | tr '[:lower:]' '[:upper:]')"
 EXPECT="$(printf '%s' "${INPUT_EXPECT_STATUS:-2xx}" | tr '[:upper:]' '[:lower:]')"
 FAIL_ON_ERROR="$(printf '%s' "${INPUT_FAIL_ON_ERROR:-false}" | tr '[:upper:]' '[:lower:]')"
 UA="zerocoldstart/1 (+https://github.com/patilakshay111/zero-cold-start)"
+SUMMARY_FILE="${KEEPALIVE_SUMMARY_FILE:-${GITHUB_STEP_SUMMARY:-}}"
 
 [[ "$TIMEOUT" =~ ^[0-9]+$ ]] || { echo "::error::timeout-seconds must be a number, got '$TIMEOUT'."; exit 1; }
 [[ "$METHOD" == "HEAD" || "$METHOD" == "GET" ]] || { echo "::error::method must be HEAD or GET, got '$METHOD'."; exit 1; }
@@ -67,7 +69,7 @@ ping_one() { # $1 = url, $2 = output file
   local ms ok=false
   ms=$(awk -v t="${tt:-0}" 'BEGIN { printf "%d", (t + 0) * 1000 }')
   if status_ok "$code"; then ok=true; fi
-  printf '%s|%s|%s|%s\n' "$url" "$ok" "$code" "$ms" >"$out"
+  printf '%s\t%s\t%s\t%s\n' "$url" "$ok" "$code" "$ms" >"$out"
 }
 
 WORKDIR_JOB="$(mktemp -d)"
@@ -89,7 +91,7 @@ first=1
 summary="| URL | Status | Latency | Result |\n| --- | --- | --- | --- |\n"
 i=0
 for target in "${TARGETS[@]}"; do
-  IFS='|' read -r got_url ok code ms <"$WORKDIR_JOB/$i.out"
+  IFS=$'\t' read -r got_url ok code ms <"$WORKDIR_JOB/$i.out"
   i=$((i + 1))
   if [ "$ok" = "true" ]; then
     up=$((up + 1))
@@ -100,21 +102,22 @@ for target in "${TARGETS[@]}"; do
     echo "::warning::DOWN $got_url (HTTP $code, ${ms}ms)"
   fi
   eu=$(printf '%s' "$got_url" | sed 's/\\/\\\\/g; s/"/\\"/g')
+  display_url=$(printf '%s' "$got_url" | tr '\r\n' '  ' | sed 's/|/\\|/g')
   [ "$first" -eq 0 ] && json="$json,"
   json="$json{\"url\":\"$eu\",\"ok\":$ok,\"status\":$code,\"ms\":$ms}"
   first=0
-  summary="$summary| $got_url | \`$code\` | ${ms}ms | $result |\n"
+  summary="$summary| $display_url | \`$code\` | ${ms}ms | $result |\n"
 done
 json="$json]"
 all_up="false"
 [ "$down" -eq 0 ] && all_up="true"
 
 # Job summary (visible on every run).
-if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+if [ -n "$SUMMARY_FILE" ]; then
   {
     printf '## KeepAlive — %d up / %d down\n\n' "$up" "$down"
     printf '%b\n' "$summary"
-  } >>"$GITHUB_STEP_SUMMARY"
+  } >>"$SUMMARY_FILE"
 else
   printf 'KeepAlive: %d up / %d down\n' "$up" "$down"
   printf '%b' "$summary"

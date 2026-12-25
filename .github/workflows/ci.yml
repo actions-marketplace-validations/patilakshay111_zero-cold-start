@@ -5,6 +5,12 @@ on: [push, pull_request]
 jobs:
   self-test:
     runs-on: ubuntu-latest
+    # Pin the summary file so the file written by the composite action
+    # step is readable by the later assert step (each step otherwise
+    # gets its own GITHUB_STEP_SUMMARY file, which the runner also
+    # overrides inside composite steps — hence the custom variable).
+    env:
+      KEEPALIVE_SUMMARY_FILE: ${{ github.workspace }}/../../_temp/step-summary.md
     steps:
       - uses: actions/checkout@v7
 
@@ -17,15 +23,25 @@ jobs:
         with:
           urls: |
             https://example.com
+            https://example.com/?a=1|2
             https://example.com/does-not-exist-12345
           fail-on-error: false
 
       - name: Assert outputs
+        env:
+          RESULTS_JSON: ${{ steps.t.outputs.results-json }}
         run: |
-          test "${{ steps.t.outputs.up }}" = "1"
+          test "${{ steps.t.outputs.up }}" = "2"
           test "${{ steps.t.outputs.down }}" = "1"
           test "${{ steps.t.outputs.all-up }}" = "false"
-          echo "outputs OK: ${{ steps.t.outputs.results-json }}"
+          echo "outputs OK: $RESULTS_JSON"
+
+      - name: Assert pipe URL output and summary
+        env:
+          RESULTS_JSON: ${{ steps.t.outputs.results-json }}
+        run: |
+          printf '%s' "$RESULTS_JSON" | grep -Fq '"url":"https://example.com/?a=1|2"'
+          grep -Fq 'https://example.com/?a=1\|2' "$RUNNER_TEMP/step-summary.md"
 
       - name: Fail-path test (must fail the step)
         id: f
@@ -43,7 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
 
